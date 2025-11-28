@@ -1,0 +1,430 @@
+================================================================================
+                    OPENAI API SETUP GUIDE
+                    For InfiGen Assignment
+================================================================================
+
+Student ID: 22BD1A05CT
+Date: November 28, 2025
+API Provider: OpenAI (GPT-4 Turbo / GPT-3.5 Turbo)
+
+================================================================================
+                         QUICK SETUP (3 steps)
+================================================================================
+
+STEP 1: Get Your OpenAI API Key
+─────────────────────────────────
+
+1. Go to: https://platform.openai.com/api-keys
+2. Sign in with your OpenAI account (create one if needed)
+3. Click "Create new secret key"
+4. Copy the generated API key (it starts with "sk-...")
+5. Keep this key SECRET - don't share or commit to git
+
+STEP 2: Update the Notebook
+───────────────────────────
+
+1. Open: Assignment_A_and_B_Analysis.ipynb
+2. Find Cell 8 (API Setup - contains "OPENAI_API_KEY = ...")
+3. Replace: OPENAI_API_KEY = "your_openai_api_key"
+   With: OPENAI_API_KEY = "sk-your-actual-key-here"
+   
+   Example:
+   OPENAI_API_KEY = "sk-proj-abc123xyz789..."
+
+4. Save the notebook
+
+STEP 3: Install OpenAI Package
+──────────────────────────────
+
+1. Open terminal/command prompt
+2. Run: pip install openai
+3. Verify: python -c "import openai; print(openai.__version__)"
+
+✓ Setup complete!
+
+================================================================================
+                    DETAILED SETUP INSTRUCTIONS
+================================================================================
+
+GETTING YOUR API KEY:
+
+1. OpenAI Dashboard:
+   • URL: https://platform.openai.com/api-keys
+   • Requires: OpenAI account with billing enabled
+
+2. Create API Key:
+   • Click "+ Create new secret key"
+   • Give it a name (e.g., "InfiGen Assignment")
+   • Click "Create secret key"
+   • Copy the full key immediately (you won't see it again)
+
+3. Store Securely:
+   ✓ Save in .env file (don't commit to git)
+   ✓ Use environment variable in production
+   ✗ Never hardcode in version control
+   ✗ Never share in emails or documents
+
+UPDATING THE NOTEBOOK:
+
+Cell 8 - API Setup Section:
+
+Current (Replace this):
+──────────────────────
+OPENAI_API_KEY = "your_openai_api_key"
+
+
+Updated (Use this):
+──────────────────
+OPENAI_API_KEY = "sk-proj-1234567890abcdefg..."
+
+
+INSTALLING DEPENDENCIES:
+
+1. Command Prompt / PowerShell:
+   pip install openai
+
+2. Verify Installation:
+   python -c "import openai; print('OpenAI version:', openai.__version__)"
+
+3. Test Connection:
+   python -c "from openai import OpenAI; print('✓ OpenAI package imported successfully')"
+
+================================================================================
+                      MODEL SELECTION GUIDE
+================================================================================
+
+TWO OPENAI MODELS AVAILABLE:
+
+Option 1: GPT-4 Turbo (RECOMMENDED)
+───────────────────────────────────
+• Model: gpt-4-turbo
+• Pros:
+  - Superior accuracy for entity extraction
+  - Better at understanding medical terminology
+  - More reliable topic classification
+• Cons:
+  - Higher cost (~$0.01-0.03 per 1K tokens)
+  - Slightly slower (~1-2 sec per document)
+• Best For: High-quality NLP analysis
+
+Option 2: GPT-3.5 Turbo (COST-EFFECTIVE)
+──────────────────────────────────────────
+• Model: gpt-3.5-turbo
+• Pros:
+  - Lower cost (~$0.001-0.002 per 1K tokens)
+  - Faster processing (~0.5 sec per document)
+  - Still good accuracy for basic tasks
+• Cons:
+  - Less accurate for complex entities
+  - May miss domain-specific terms
+• Best For: Quick prototyping, cost optimization
+
+HOW TO CHANGE MODEL:
+
+In Cell 8, change this line:
+  model="gpt-4-turbo",
+
+To:
+  model="gpt-3.5-turbo",
+
+
+================================================================================
+                       COST ESTIMATION
+================================================================================
+
+For 98 documents with ~500 tokens each:
+
+GPT-4 Turbo Cost:
+├─ Input: 98 × 500 × $0.01/1K = $0.49
+├─ Output: 98 × 200 × $0.03/1K = $0.59
+└─ Total: ~$1.08 per run
+
+GPT-3.5 Turbo Cost:
+├─ Input: 98 × 500 × $0.0005/1K = $0.025
+├─ Output: 98 × 200 × $0.0015/1K = $0.03
+└─ Total: ~$0.055 per run
+
+Monthly Budget (assuming 10 runs/day):
+├─ GPT-4: $10.80
+├─ GPT-3.5: $0.55
+
+
+================================================================================
+                      TROUBLESHOOTING
+================================================================================
+
+ERROR 1: "Invalid API Key"
+──────────────────────────
+Cause: API key is incorrect or expired
+Fix:
+1. Verify key starts with "sk-"
+2. Check there are no extra spaces
+3. Generate a new key from dashboard
+4. Replace in notebook and try again
+
+ERROR 2: "Rate Limit Exceeded"
+───────────────────────────────
+Cause: Too many requests too quickly
+Fix:
+1. Add delay between requests: time.sleep(0.5)
+2. Process documents in batches
+3. Wait before retrying
+4. Consider lower-tier model (GPT-3.5)
+
+ERROR 3: "No API Key Provided"
+───────────────────────────────
+Cause: OPENAI_API_KEY variable not set
+Fix:
+1. Check cell 8 has actual API key (not "your_openai_api_key")
+2. Ensure variable name is exact: OPENAI_API_KEY
+3. Run cell 8 before running NLP cells
+4. Restart notebook kernel if needed
+
+ERROR 4: "OpenAI package not found"
+───────────────────────────────────
+Cause: Package not installed
+Fix:
+1. Run: pip install openai
+2. Restart notebook kernel
+3. Check installation: pip list | grep openai
+4. Try: python -m pip install --upgrade openai
+
+ERROR 5: "SSL Certificate Verification Failed"
+────────────────────────────────────────────────
+Cause: Network or certificate issue
+Fix:
+1. Check internet connection
+2. Update certificates: pip install --upgrade certifi
+3. Use alternative DNS: 8.8.8.8
+4. Try from different network
+
+
+================================================================================
+                        RUNNING THE NOTEBOOK
+================================================================================
+
+STEP-BY-STEP EXECUTION:
+
+1. Open Notebook:
+   jupyter notebook Assignment_A_and_B_Analysis.ipynb
+
+2. Run Cells in Order:
+   ├─ Cell 1-2: Environment setup and imports
+   ├─ Cell 3-4: Load and explore data
+   ├─ Cell 5-7: Clean and consolidate data
+   ├─ Cell 8: API Setup (with your OpenAI key)
+   ├─ Cell 9: Run NLP analysis
+   ├─ Cell 10: Export NLP predictions
+   ├─ Cell 11-18: Run marketing analysis
+   └─ Final: Export all results
+
+3. Monitor Output:
+   • Look for: "✓ OpenAI API client initialized successfully"
+   • Monitor progress: "Processing document X/98..."
+   • Check results: Sample predictions displayed
+
+4. Verify Results:
+   ✓ predictions_22BD1A05CT.csv created
+   ✓ All marketing files created
+   ✓ Visualizations generated
+
+================================================================================
+                      BEST PRACTICES
+================================================================================
+
+SECURITY:
+✓ Never commit API keys to git
+✓ Use .env files for local development
+✓ Rotate keys regularly
+✓ Use different keys for dev/prod
+✓ Monitor usage in OpenAI dashboard
+
+PERFORMANCE:
+✓ Batch process documents (10-20 at a time)
+✓ Add delays between requests (0.1-0.5 sec)
+✓ Cache results to avoid re-processing
+✓ Use lower-cost model for testing
+✓ Monitor token usage
+
+RELIABILITY:
+✓ Add error handling for API calls
+✓ Implement retry logic with exponential backoff
+✓ Log all API requests and responses
+✓ Validate JSON responses
+✓ Have fallback mock data ready
+
+COST OPTIMIZATION:
+✓ Use GPT-3.5 for initial development
+✓ Switch to GPT-4 for production
+✓ Process documents in batches
+✓ Cache successful analyses
+✓ Monitor daily usage limits
+
+
+================================================================================
+                      ENVIRONMENT VARIABLES
+================================================================================
+
+Alternative: Using .env File
+
+Instead of hardcoding in notebook, use environment variables:
+
+1. Create .env file:
+   OPENAI_API_KEY=sk-your-actual-key-here
+
+2. Install python-dotenv:
+   pip install python-dotenv
+
+3. Load in notebook:
+   from dotenv import load_dotenv
+   load_dotenv()
+   OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
+
+4. Run from terminal:
+   jupyter notebook
+
+
+================================================================================
+                      DEBUGGING GUIDE
+================================================================================
+
+Enable Debug Logging:
+
+Add this to Cell 8 after initializing OpenAI client:
+
+import logging
+logging.basicConfig(level=logging.DEBUG)
+
+This will show:
+- All API requests
+- Response times
+- Token usage
+- Any errors or warnings
+
+
+Test API Connection:
+
+Add this cell before NLP analysis:
+
+from openai import OpenAI
+
+try:
+    test_client = OpenAI(api_key=OPENAI_API_KEY)
+    response = test_client.chat.completions.create(
+        model="gpt-4-turbo",
+        messages=[{"role": "user", "content": "Hello, test"}],
+        max_tokens=10
+    )
+    print("✓ API Connection Successful")
+    print(f"✓ Model: {response.model}")
+    print(f"✓ Usage: {response.usage}")
+except Exception as e:
+    print(f"✗ API Connection Failed: {e}")
+
+
+================================================================================
+                      SUPPORT & RESOURCES
+================================================================================
+
+OpenAI Documentation:
+• API Docs: https://platform.openai.com/docs
+• API Reference: https://platform.openai.com/docs/api-reference
+• Python Library: https://github.com/openai/openai-python
+
+Models Reference:
+• Current Models: https://platform.openai.com/docs/models
+• Pricing: https://openai.com/pricing
+• Rate Limits: https://platform.openai.com/account/billing/overview
+
+Troubleshooting:
+• Status: https://status.openai.com
+• Community: https://community.openai.com
+• GitHub Issues: https://github.com/openai/openai-python/issues
+
+
+================================================================================
+                         VERIFICATION CHECKLIST
+================================================================================
+
+Before Running NLP Analysis:
+
+□ OpenAI account created
+□ API key generated
+□ API key has credits/billing enabled
+□ openai package installed (pip install openai)
+□ OPENAI_API_KEY updated in Cell 8
+□ API key starts with "sk-"
+□ No extra spaces in API key
+□ Notebook kernel restarted after update
+□ Cell 8 runs without errors
+□ "✓ OpenAI API client initialized" message appears
+
+Ready to Run:
+
+□ All prerequisites checked
+□ API key validated
+□ Notebook is clean (no runtime errors)
+□ All cells up to NLP ready to execute
+□ First NLP run tested with 1-2 documents
+□ Monitor output for errors/warnings
+□ Save predictions to CSV
+
+
+================================================================================
+                         FINAL VERIFICATION
+================================================================================
+
+Run this command to verify everything:
+
+python << 'EOF'
+import os
+import sys
+
+print("INFIGEN OPENAI SETUP VERIFICATION")
+print("=" * 50)
+
+# Check Python version
+print(f"✓ Python: {sys.version.split()[0]}")
+
+# Check OpenAI package
+try:
+    import openai
+    print(f"✓ OpenAI: {openai.__version__}")
+except ImportError:
+    print("✗ OpenAI package not installed")
+    sys.exit(1)
+
+# Check API key (if set)
+api_key = os.getenv('OPENAI_API_KEY')
+if api_key:
+    print(f"✓ API Key: Found (set in environment)")
+else:
+    print("⚠ API Key: Not found in environment (use hardcoded value in notebook)")
+
+print("=" * 50)
+print("Setup verification complete!")
+EOF
+
+
+================================================================================
+                         READY FOR DEPLOYMENT
+================================================================================
+
+After completing setup:
+
+1. ✓ API key configured
+2. ✓ Dependencies installed
+3. ✓ Notebook updated
+4. ✓ OpenAI client initialized
+5. ✓ Ready to run NLP analysis
+
+Next Steps:
+→ Run Cell 9 to execute NLP analysis
+→ Monitor progress in output
+→ Verify predictions_22BD1A05CT.csv created
+→ Check quality of results
+→ Present project in InfiGen recruitment drive!
+
+Good luck! 🚀
+
+================================================================================
