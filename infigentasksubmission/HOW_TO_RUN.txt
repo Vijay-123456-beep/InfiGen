@@ -1,0 +1,500 @@
+================================================================================
+                    HOW TO RUN THE INFIGEN PROJECT
+                      Complete Execution Guide
+================================================================================
+
+Project Location:
+c:\Users\vijay\OneDrive\Desktop\InfiGen\infigentasksubmission
+
+================================================================================
+                      QUICK START (5 MINUTES)
+================================================================================
+
+OPTION 1: Run Everything in Jupyter Notebook (EASIEST)
+────────────────────────────────────────────────────────────────────────────
+
+Step 1: Open Command Prompt or PowerShell
+        Press: Windows Key + R
+        Type: cmd (or powershell)
+        Press: Enter
+
+Step 2: Navigate to project folder
+        cd C:\Users\vijay\OneDrive\Desktop\InfiGen\infigentasksubmission
+
+Step 3: Start Jupyter Notebook
+        jupyter notebook
+
+        OR if that doesn't work, try:
+        python -m jupyter notebook
+
+Step 4: Click on "Assignment_A_and_B_Analysis.ipynb" in the browser
+
+Step 5: Run all cells
+        Menu → Cell → Run All
+        OR Press: Ctrl + A, then Ctrl + Enter
+
+⏱️  Estimated time: 2-3 minutes for complete execution
+
+
+OPTION 2: Run in VS Code (RECOMMENDED FOR DEVELOPMENT)
+────────────────────────────────────────────────────────────────────────────
+
+Step 1: Open VS Code
+        Press Windows Key + Space
+        Type: Code
+        Press: Enter
+
+Step 2: Open the project folder
+        File → Open Folder
+        Navigate to: C:\Users\vijay\OneDrive\Desktop\InfiGen\infigentasksubmission
+        Click: Select Folder
+
+Step 3: Open the notebook
+        Click: Assignment_A_and_B_Analysis.ipynb
+
+Step 4: Select Python interpreter (if prompted)
+        Click: Select Kernel
+        Choose: Python 3.14.0 or latest
+
+Step 5: Run cells
+        Click the "Run" button (play icon) on each cell
+        OR Click "Run All" at the top
+
+⏱️  Estimated time: 2-3 minutes for complete execution
+
+
+OPTION 3: Run from Python Terminal
+────────────────────────────────────────────────────────────────────────────
+
+This converts notebook to Python and runs it:
+
+Step 1: Open PowerShell
+        Press: Windows Key + R
+        Type: powershell
+        Press: Enter
+
+Step 2: Navigate to folder
+        cd "C:\Users\vijay\OneDrive\Desktop\InfiGen\infigentasksubmission"
+
+Step 3: Convert and run notebook
+        jupyter nbconvert --to script Assignment_A_and_B_Analysis.ipynb
+        python Assignment_A_and_B_Analysis.py
+
+⏱️  Estimated time: 3-5 minutes
+
+
+================================================================================
+                    DETAILED STEP-BY-STEP GUIDE
+================================================================================
+
+REQUIREMENTS CHECK:
+────────────────────────────────────────────────────────────────────────────
+
+Before running, verify you have:
+
+1. Python 3.8 or higher
+   Check: Open cmd, type: python --version
+   
+2. Jupyter Notebook installed
+   Check: type: jupyter --version
+   
+3. Required libraries:
+   pandas, openpyxl, numpy, matplotlib, seaborn, plotly, anthropic
+
+If any are missing, install them:
+
+   pip install jupyter pandas openpyxl numpy matplotlib seaborn plotly anthropic
+
+
+METHOD 1: JUPYTER NOTEBOOK (STEP-BY-STEP)
+────────────────────────────────────────────────────────────────────────────
+
+1. Open Windows PowerShell:
+   • Right-click Start Menu
+   • Select "Windows PowerShell (Admin)"
+
+2. Navigate to project:
+   cd "C:\Users\vijay\OneDrive\Desktop\InfiGen\infigentasksubmission"
+
+3. Start Jupyter:
+   jupyter notebook
+
+4. Browser opens → Click "Assignment_A_and_B_Analysis.ipynb"
+
+5. Execute options:
+
+   Option A: Run All at Once
+   • Menu: Cell → Run All
+   • Wait for completion (2-3 minutes)
+
+   Option B: Run Cells Sequentially
+   • Click cell
+   • Press Shift + Enter
+   • Repeat for each cell
+   • Recommended for debugging
+
+6. View Results:
+   • Scroll through notebook to see all outputs
+   • Charts display inline
+   • CSV predictions shown in table format
+   • Reports display as text
+
+
+METHOD 2: VISUAL STUDIO CODE (RECOMMENDED)
+────────────────────────────────────────────────────────────────────────────
+
+1. Launch VS Code:
+   • Press Windows Key + Space
+   • Type "code"
+   • Press Enter
+
+2. Open Project Folder:
+   • File → Open Folder
+   • Navigate to: C:\Users\vijay\OneDrive\Desktop\InfiGen\infigentasksubmission
+   • Click "Select Folder"
+
+3. Install Python Extension (if not installed):
+   • Left sidebar → Extensions icon
+   • Search "Python"
+   • Click Install on official Microsoft Python extension
+
+4. Open Notebook:
+   • Click "Assignment_A_and_B_Analysis.ipynb"
+   • Files appear in editor panel
+
+5. Configure Kernel:
+   • Top right corner → "Select Kernel"
+   • Choose "Python 3.14.0" or latest available
+   • If prompted to install Jupyter, click "Install"
+
+6. Run Cells:
+   • Option A: Click ▶ (Run Cell) button
+   • Option B: Press Shift + Enter for current cell
+   • Option C: Click "Run All" at top
+
+7. View Output:
+   • Output appears below each cell
+   • Charts render inline
+   • Scroll to see all results
+
+
+METHOD 3: PYTHON DIRECT EXECUTION
+────────────────────────────────────────────────────────────────────────────
+
+For running without Jupyter interface:
+
+1. Open PowerShell
+2. Navigate to folder:
+   cd "C:\Users\vijay\OneDrive\Desktop\InfiGen\infigentasksubmission"
+
+3. Convert notebook to Python script:
+   jupyter nbconvert --to script Assignment_A_and_B_Analysis.ipynb
+
+4. Run the Python script:
+   python Assignment_A_and_B_Analysis.py
+
+5. View outputs in console and generated files
+
+
+================================================================================
+                    UNDERSTANDING THE EXECUTION
+================================================================================
+
+WHAT EACH SECTION DOES:
+────────────────────────────────────────────────────────────────────────────
+
+Cell 1-2: SETUP
+  • Installs required libraries (pandas, matplotlib, etc.)
+  • Imports all necessary modules
+  • Configures display settings
+  ⏱️  Takes: ~1 minute (first time only)
+
+Cell 3-4: ASSIGNMENT A - DATA LOADING
+  • Loads Media & Research Articles Excel file (48 records)
+  • Loads Twitter Posts Excel file (50 records)
+  • Displays data structure and preview
+  ⏱️  Takes: ~5 seconds
+
+Cell 5: DATA CLEANING
+  • Removes duplicates
+  • Cleans text formatting
+  • Handles missing values
+  ⏱️  Takes: ~2 seconds
+
+Cell 6-7: DATA CONSOLIDATION
+  • Merges articles and tweets
+  • Adds source tracking
+  • Creates combined text field
+  ⏱️  Takes: ~2 seconds
+
+Cell 8: API SETUP
+  • Initializes Claude API client
+  • Configures authentication
+  ⏱️  Takes: ~2 seconds
+
+Cell 9-10: NLP ANALYSIS
+  • Performs entity recognition (drugs, diseases, studies)
+  • Classifies topics (7 categories)
+  • Analyzes sentiment (positive/negative/neutral)
+  • Generates predictions for 98 documents
+  ⏱️  Takes: ~30 seconds (mock data) or 2-5 min (real API)
+
+Cell 11: EXPORT NLP RESULTS
+  • Saves predictions_22BD1A05CT.csv
+  • Displays statistics and summary
+  ⏱️  Takes: ~3 seconds
+
+Cell 12-14: ASSIGNMENT B - MARKETING DATA
+  • Loads Marketing Data Excel (100,040 records)
+  • Calculates metrics: Reach, Frequency, Engagement
+  • Segments by source, channel, and month
+  ⏱️  Takes: ~10 seconds
+
+Cell 15: INSIGHTS & PATTERNS
+  • Analyzes key trends
+  • Identifies top performers
+  • Finds patterns and anomalies
+  ⏱️  Takes: ~3 seconds
+
+Cell 16: VISUALIZATIONS
+  • Creates 4-panel dashboard (chart image)
+  • Saves marketing_analysis_visualizations.png
+  ⏱️  Takes: ~3 seconds
+
+Cell 17-18: FINAL REPORTING
+  • Generates comprehensive report
+  • Exports all metric CSV files
+  • Displays completion summary
+  ⏱️  Takes: ~5 seconds
+
+TOTAL EXECUTION TIME: 2-5 minutes
+
+
+OUTPUT FILES GENERATED:
+────────────────────────────────────────────────────────────────────────────
+
+After running, these files are created/updated:
+
+📊 Assignment A (NLP):
+   • predictions_22BD1A05CT.csv (98 NLP predictions)
+
+📈 Assignment B (Marketing):
+   • marketing_analysis_report_22BD1A05CT.txt
+   • marketing_analysis_visualizations.png
+   • overall_metrics_22BD1A05CT.csv
+   • metrics_by_source_22BD1A05CT.csv
+   • metrics_by_channel_22BD1A05CT.csv
+   • metrics_by_month_22BD1A05CT.csv
+
+All output files save to the project folder automatically.
+
+
+================================================================================
+                    COMMON ISSUES & SOLUTIONS
+================================================================================
+
+ISSUE 1: "jupyter: command not found"
+────────────────────────────────────────────────────────────────────────────
+Solution:
+  pip install jupyter
+  
+Or try:
+  python -m jupyter notebook
+
+
+ISSUE 2: "ModuleNotFoundError: No module named 'pandas'"
+────────────────────────────────────────────────────────────────────────────
+Solution:
+  pip install pandas openpyxl numpy matplotlib seaborn plotly anthropic
+
+
+ISSUE 3: "Permission Denied" when opening files
+────────────────────────────────────────────────────────────────────────────
+Solution:
+  • Close any files open in Excel
+  • Run PowerShell as Administrator
+  • Retry the execution
+
+
+ISSUE 4: "API key not found" (for NLP analysis)
+────────────────────────────────────────────────────────────────────────────
+Solution:
+  The notebook uses mock data by default for demonstration.
+  To enable real API calls:
+  
+  1. Get API key from: https://console.anthropic.com/
+  2. Set environment variable:
+     $env:ANTHROPIC_API_KEY = "your-api-key-here"
+  3. Re-run the notebook
+
+
+ISSUE 5: Charts not displaying in notebook
+────────────────────────────────────────────────────────────────────────────
+Solution:
+  • Make sure matplotlib backend is set to 'inline'
+  • Try: %matplotlib inline
+  • Restart kernel and run again
+
+
+ISSUE 6: Slow execution or timeout
+────────────────────────────────────────────────────────────────────────────
+Solution:
+  • This is normal for large dataset (100,040 records)
+  • Don't interrupt execution
+  • Wait 3-5 minutes for completion
+  • Or run individual cells instead of "Run All"
+
+
+================================================================================
+                    VIEWING THE RESULTS
+================================================================================
+
+OPTION A: In Jupyter Notebook
+────────────────────────────────────────────────────────────────────────────
+1. Scroll through notebook to see all outputs
+2. Charts appear inline (4-panel dashboard)
+3. Tables display in formatted grid
+4. Reports show as text
+5. Statistics visible in cell outputs
+
+
+OPTION B: View Generated CSV Files
+────────────────────────────────────────────────────────────────────────────
+1. Navigate to project folder
+2. Open CSV files in Excel:
+   • predictions_22BD1A05CT.csv
+   • overall_metrics_22BD1A05CT.csv
+   • metrics_by_source_22BD1A05CT.csv
+   • metrics_by_channel_22BD1A05CT.csv
+   • metrics_by_month_22BD1A05CT.csv
+
+3. View data in spreadsheet format
+
+
+OPTION C: View Reports & Charts
+────────────────────────────────────────────────────────────────────────────
+1. Open marketing_analysis_report_22BD1A05CT.txt in any text editor
+   • Shows executive summary
+   • Key findings and metrics
+   • Recommendations
+
+2. View marketing_analysis_visualizations.png in image viewer
+   • 4-panel dashboard
+   • All charts and graphs
+
+
+================================================================================
+                    CUSTOMIZATION OPTIONS
+================================================================================
+
+To modify and run custom analysis:
+
+1. CHANGE YOUR ID:
+   Find line: your_id = "22BD1A05CT"
+   Replace with: your_id = "your_custom_id"
+
+2. MODIFY ANALYSIS PERIOD:
+   The notebook defaults to Q1 2024 (Jan-Mar)
+   To change, edit marketing data loading cell
+
+3. ADJUST NLP TOPICS:
+   Topics defined in NLP analysis cell
+   Modify the topics list as needed
+
+4. ADD MORE VISUALIZATIONS:
+   Create new cells with matplotlib/seaborn code
+
+5. CHANGE OUTPUT LOCATION:
+   Modify data_path variable at top of notebook
+
+
+================================================================================
+                    EXECUTION CHECKLIST
+================================================================================
+
+Before Running:
+  ☐ Verify project folder exists
+  ☐ Check Python is installed
+  ☐ Verify Jupyter is installed
+  ☐ Ensure all data files present (.xlsx files)
+  ☐ Check file permissions
+  ☐ Close other applications using the data files
+
+Running:
+  ☐ Navigate to correct folder
+  ☐ Start Jupyter notebook
+  ☐ Open Assignment_A_and_B_Analysis.ipynb
+  ☐ Click "Run All" or run cells sequentially
+  ☐ Wait for completion
+  ☐ Do NOT interrupt execution
+
+After Running:
+  ☐ Verify output files created
+  ☐ Check CSV files generated
+  ☐ View charts and visualizations
+  ☐ Read analysis reports
+  ☐ Review metrics and findings
+
+
+================================================================================
+                    NEXT STEPS
+================================================================================
+
+After successful execution:
+
+1. Review Results:
+   • Open predictions_22BD1A05CT.csv
+   • Review marketing_analysis_report_22BD1A05CT.txt
+   • Examine visualizations
+
+2. Verify Completeness:
+   • Check all output files present
+   • Confirm data accuracy
+   • Validate calculations
+
+3. Prepare for Submission:
+   • Keep notebook clean
+   • Document your analysis
+   • Prepare presentation
+   • Write summary of findings
+
+4. For Interview:
+   • Explain methodology
+   • Discuss key findings
+   • Present visualizations
+   • Walk through code
+
+
+================================================================================
+                    CONTACT & SUPPORT
+================================================================================
+
+If you encounter issues:
+
+1. Check this guide first
+2. Verify all files are present
+3. Ensure proper Python installation
+4. Check file permissions
+5. Review error messages carefully
+
+Common Fixes:
+• Restart Jupyter kernel: Kernel → Restart
+• Restart entire notebook: Kernel → Restart & Clear Output
+• Close and reopen notebook
+• Restart computer
+• Reinstall dependencies
+
+
+================================================================================
+                    YOU'RE READY TO GO! ✓
+================================================================================
+
+All setup is complete. You can now:
+✓ Run the complete analysis
+✓ Generate all deliverables
+✓ View results and reports
+✓ Customize for your needs
+
+Follow the Quick Start above to begin!
+
+================================================================================

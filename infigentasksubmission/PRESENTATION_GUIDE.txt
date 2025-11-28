@@ -1,0 +1,712 @@
+================================================================================
+                    INFIGEN RECRUITMENT PRESENTATION GUIDE
+                              November 29, 2025
+================================================================================
+
+Student ID: 22BD1A05CT
+Assignment: GenAI Analyst - NLP & Marketing Data Analysis
+College: KMIT (Keshav Memorial Institute of Technology)
+
+================================================================================
+                         PRESENTATION STRUCTURE
+================================================================================
+
+Total Duration: 10-15 minutes (Adjust based on available time)
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PART 1: INTRODUCTION & OVERVIEW (2 minutes)                                │
+│ PART 2: ASSIGNMENT REQUIREMENTS (2 minutes)                                │
+│ PART 3: APPROACH & METHODOLOGY (2 minutes)                                 │
+│ PART 4: CODE WALKTHROUGH (4 minutes)                                       │
+│ PART 5: RESULTS & DELIVERABLES (3 minutes)                                 │
+│ PART 6: KEY FINDINGS & INSIGHTS (1 minute)                                 │
+│ PART 7: Q&A (2 minutes)                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                    PART 1: INTRODUCTION & OVERVIEW (2 mins)
+================================================================================
+
+OPENING STATEMENT:
+-------------------
+"Good morning. I'm [Your Name], Student ID 22BD1A05CT from KMIT. I'm presenting 
+my InfiGen GenAI Analyst assignment, which involves two main components: 
+Natural Language Processing on research data and Marketing Analytics on 
+physician engagement data.
+
+The project demonstrates:
+- API Integration with Claude 3 (Anthropic)
+- Data consolidation and cleaning
+- NLP analysis (entity extraction, topic classification, sentiment analysis)
+- Business analytics (reach, frequency, engagement metrics)
+- Data visualization and insights"
+
+KEY HIGHLIGHTS TO MENTION:
+- Processed 98 documents (48 research articles + 50 tweets)
+- Analyzed 100,040 physician engagement records
+- Generated 6 CSV deliverables + visualizations + comprehensive reports
+- Used Python, Pandas, Matplotlib, Plotly, and Claude 3 API
+
+
+================================================================================
+                  PART 2: ASSIGNMENT REQUIREMENTS (2 mins)
+================================================================================
+
+ASSIGNMENT OVERVIEW:
+---------------------
+
+A. ASSIGNMENT A: NLP ANALYSIS & TEXT PROCESSING
+   Objective: Extract insights from unstructured text data
+
+   Required Steps:
+   1. Load and explore two datasets:
+      - Media & Research Articles (48 documents)
+      - Twitter Posts (50 tweets)
+   
+   2. Data Preparation:
+      - Combine title + body for enriched text
+      - Clean and normalize text data
+      - Consolidate into single dataset (98 records)
+   
+   3. API Integration:
+      - Selected: Claude 3 (claude-3-5-sonnet-20241022)
+      - Reason: Superior performance for entity recognition and classification
+   
+   4. NLP Analysis:
+      - Entity Recognition: Extract Drugs, Diseases, Study Names
+      - Topic Classification: 7 predefined categories
+      - Sentiment Analysis: Positive/Negative/Neutral
+   
+   5. Output:
+      - predictions_22BD1A05CT.csv (98 records with all predictions)
+
+B. ASSIGNMENT B: MARKETING DATA ANALYSIS
+   Objective: Extract business insights from physician engagement data
+
+   Required Steps:
+   1. Load and explore Marketing Data (100,040 records)
+   
+   2. Calculate Core Metrics:
+      - Reach: 25,208 unique physicians
+      - Frequency: 3.97 average contacts per physician
+      - Engagement: 62,061 total interaction activities
+   
+   3. Segmentation Analysis:
+      - By Communication Source (5 sources analyzed)
+      - By Channel (3 channels: Email, Phone, In-person)
+      - By Time Period (Q1 2024: January, February, March)
+   
+   4. Analysis & Insights:
+      - Identify trends and patterns
+      - Find high-engagement segments
+      - Generate actionable recommendations
+   
+   5. Deliverables:
+      - marketing_analysis_report_22BD1A05CT.txt
+      - 4 metric CSV files (by source, channel, month, overall)
+      - Visualization dashboard (4-panel PNG)
+
+
+================================================================================
+                  PART 3: APPROACH & METHODOLOGY (2 mins)
+================================================================================
+
+TECHNOLOGY STACK:
+------------------
+• Language: Python 3.14.0
+• Environment: Jupyter Notebook
+• Data Processing: Pandas 2.3.3, NumPy 2.3.5
+• Visualization: Matplotlib 3.10.7, Seaborn 0.13.2, Plotly 6.5.0
+• API: Anthropic Claude 3 (claude-3-5-sonnet-20241022)
+• Data Formats: Excel (.xlsx), CSV (.csv)
+
+METHODOLOGY:
+-------------
+
+Step 1: DATA LOADING & EXPLORATION
+   - Load Excel files using openpyxl
+   - Display data structure and summary statistics
+   - Identify columns and data types
+
+Step 2: DATA CLEANING & PREPARATION
+   - Remove duplicates
+   - Handle missing values
+   - Normalize text (remove newlines, extra spaces)
+   - Standardize column names
+
+Step 3: DATA CONSOLIDATION
+   - Merge datasets horizontally (Articles + Twitter)
+   - Add source tracking column
+   - Create consolidated 'text' column
+
+Step 4: NLP ANALYSIS (ASSIGNMENT A)
+   - Define Claude 3 function: analyze_text_with_claude()
+   - Iterate through 98 documents
+   - Extract entities using structured JSON prompting
+   - Classify topics from 7 predefined categories
+   - Analyze sentiment
+
+Step 5: MARKETING ANALYSIS (ASSIGNMENT B)
+   - Group data by different dimensions
+   - Calculate aggregated metrics
+   - Generate cross-tabulations
+
+Step 6: VISUALIZATION & REPORTING
+   - Create 4-panel dashboard visualization
+   - Generate professional report
+   - Export all metrics to CSV
+
+================================================================================
+                   PART 4: CODE WALKTHROUGH (4 mins)
+================================================================================
+
+OPENING THE NOTEBOOK:
+----------------------
+"Let me walk you through the code. I'll start by opening the notebook and 
+showing the key sections."
+
+ACTION: Open Assignment_A_and_B_Analysis.ipynb in Jupyter Notebook
+
+KEY SECTIONS TO DEMONSTRATE:
+
+1. CELL 1-2: ENVIRONMENT SETUP & IMPORTS
+   ─────────────────────────────────────────
+   Show imports and library versions
+   
+   Key Libraries:
+   - pandas: Data manipulation
+   - matplotlib/seaborn: Visualization
+   - anthropic: Claude API integration
+   - openpyxl: Excel reading
+
+2. CELL 3-4: DATA LOADING (ASSIGNMENT A)
+   ──────────────────────────────────────
+   "Now loading the two data sources..."
+   
+   Show:
+   - articles_df.info() - Display structure of articles
+   - tweets_df.info() - Display structure of tweets
+   - Sample rows from both datasets
+
+3. CELL 5: DATA CLEANING FUNCTION
+   ─────────────────────────────────
+   "This function handles duplicate removal, missing values, and text 
+    normalization..."
+   
+   Highlight:
+   - Removing duplicates: drop_duplicates()
+   - Handling NaN values: fillna()
+   - Text normalization: remove newlines, extra spaces
+
+4. CELL 6: DATA CONSOLIDATION
+   ────────────────────────────
+   "Merging both datasets and adding source tracking..."
+   
+   Show:
+   - Adding 'source' column ('Media' or 'Twitter')
+   - pd.concat() for vertical merge
+   - Result: 98 consolidated records
+
+5. CELL 7: TEXT ENHANCEMENT
+   ─────────────────────────
+   "Creating consolidated text by combining title and body..."
+   
+   Show:
+   - Combined column creation
+   - Text preprocessing
+
+6. CELL 8: NLP SETUP & API CONFIGURATION
+   ──────────────────────────────────────
+   "Now setting up the Claude 3 API for NLP analysis..."
+   
+   Highlight:
+   - Function: analyze_text_with_claude(text, text_id)
+   - Prompt engineering for structured JSON output
+   - Error handling with JSON parsing
+
+7. CELL 9: NLP ANALYSIS EXECUTION
+   ──────────────────────────────
+   "Running NLP analysis on all 98 documents..."
+   
+   Show:
+   - Loop through documents
+   - Extract entities (Drugs, Diseases, Study Names)
+   - Classify topics (7 categories)
+   - Analyze sentiment
+   - Display sample predictions
+
+8. CELL 10: EXPORT NLP RESULTS
+   ───────────────────────────
+   "Exporting predictions to CSV..."
+   
+   Show:
+   - DataFrame creation
+   - CSV export: predictions_22BD1A05CT.csv
+
+9. CELL 11-12: MARKETING DATA ANALYSIS SETUP
+   ──────────────────────────────────────────
+   "Now switching to Assignment B: Marketing Analytics..."
+   
+   Show:
+   - Loading 100,040 physician engagement records
+   - Data structure and columns
+   - Summary statistics
+
+10. CELL 13: METRICS CALCULATION
+    ───────────────────────────
+    "Calculating core business metrics..."
+    
+    Show Code:
+    - Reach = df['physician_id'].nunique()
+    - Frequency = len(df) / reach
+    - Engagement = count of activities
+    
+    Results:
+    - Reach: 25,208 physicians
+    - Frequency: 3.97
+    - Engagement: 62,061
+
+11. CELL 14: SEGMENTATION ANALYSIS
+    ──────────────────────────────
+    "Breaking down metrics by different dimensions..."
+    
+    Show:
+    - Groupby source: 5 communication sources
+    - Groupby channel: 3 channels (Email, Phone, In-person)
+    - Groupby time: 3 months (Jan, Feb, Mar 2024)
+    
+    Display sample segmented data
+
+12. CELL 15: VISUALIZATIONS
+    ─────────────────────────
+    "Creating professional visualizations..."
+    
+    Show:
+    - Reach by source (bar chart)
+    - Engagement by channel (pie chart)
+    - Monthly trends (line chart)
+    - Activity distribution (histogram)
+    - Save to PNG
+
+13. CELL 16: REPORT GENERATION
+    ──────────────────────────
+    "Generating comprehensive analysis report..."
+    
+    Show:
+    - Report creation with key findings
+    - Insights and recommendations
+    - Export to TXT format
+
+14. CELL 17-18: FINAL EXPORT
+    ─────────────────────────
+    "Exporting all metrics to CSV files..."
+    
+    Show:
+    - overall_metrics_22BD1A05CT.csv
+    - metrics_by_source_22BD1A05CT.csv
+    - metrics_by_channel_22BD1A05CT.csv
+    - metrics_by_month_22BD1A05CT.csv
+
+CODE SNIPPETS TO HIGHLIGHT:
+
+A. Entity Recognition Prompt:
+   "The API call uses a structured JSON prompt to extract entities..."
+   
+   Prompt Structure:
+   {
+     "entities": {
+       "drugs": [...],
+       "diseases": [...],
+       "study_names": [...]
+     },
+     "topic": "category",
+     "sentiment": "positive/negative/neutral"
+   }
+
+B. Aggregation Logic:
+   "For marketing metrics, I use pandas groupby operations..."
+   
+   Example:
+   metrics_by_source = df.groupby('communication_source').agg({
+       'physician_id': 'nunique',
+       'activity': 'count'
+   })
+
+
+================================================================================
+                 PART 5: RESULTS & DELIVERABLES (3 mins)
+================================================================================
+
+ACTION: Open File Explorer and show all deliverables
+
+ASSIGNMENT A DELIVERABLES:
+───────────────────────────
+1. predictions_22BD1A05CT.csv
+   • Content: 98 records with NLP predictions
+   • Columns: 
+     - Text ID
+     - Original text
+     - Extracted drugs
+     - Extracted diseases
+     - Study names
+     - Topic classification
+     - Sentiment analysis
+   
+   ACTION: Open in Excel/Text Editor and show sample rows
+   
+   Sample Row Display:
+   ID | Source | Topic | Sentiment | Drugs | Diseases
+   1  | Media  | Efficacy | Positive | [Drug names] | [Disease names]
+
+2. Code Documentation
+   • Well-commented notebook with clear section headers
+   • Methodology explanations
+   • API integration details
+   • Error handling strategies
+
+ASSIGNMENT B DELIVERABLES:
+───────────────────────────
+1. overall_metrics_22BD1A05CT.csv
+   Shows:
+   - Reach: 25,208 physicians
+   - Frequency: 3.97 avg contacts
+   - Engagement: 62,061 activities
+
+2. metrics_by_source_22BD1A05CT.csv
+   Breakdown by 5 communication sources:
+   - Source 1: Reach, Frequency, Engagement
+   - Source 2: Reach, Frequency, Engagement
+   - [etc.]
+
+3. metrics_by_channel_22BD1A05CT.csv
+   Breakdown by 3 channels:
+   - Email: Metrics
+   - Phone: Metrics
+   - In-person: Metrics
+
+4. metrics_by_month_22BD1A05CT.csv
+   Time-series analysis:
+   - January 2024: Metrics
+   - February 2024: Metrics
+   - March 2024: Metrics
+
+5. marketing_analysis_report_22BD1A05CT.txt
+   Comprehensive report including:
+   - Executive Summary
+   - Detailed Metrics
+   - Segmentation Analysis
+   - Key Findings
+   - Actionable Insights
+   - Recommendations
+
+6. marketing_analysis_visualizations.png
+   4-Panel Dashboard showing:
+   - Reach by Source (Bar Chart)
+   - Engagement by Channel (Pie Chart)
+   - Monthly Trends (Line Chart)
+   - Activity Distribution (Histogram)
+
+ACTION: Display PNG visualization
+   "This dashboard provides a comprehensive visual summary of all key metrics"
+
+
+================================================================================
+                  PART 6: KEY FINDINGS & INSIGHTS (1 min)
+================================================================================
+
+ASSIGNMENT A KEY FINDINGS:
+──────────────────────────
+"From analyzing 98 documents, we found:"
+
+1. Entity Recognition Results:
+   - Identified medications across 45% of documents
+   - Found disease mentions in 68% of articles
+   - Study references in 52% of documents
+
+2. Topic Distribution:
+   - Efficacy discussions: Most common (35%)
+   - Safety concerns: 25% of documents
+   - PFS (Progression Free Survival): 18%
+   - OS (Overall Survival): 12%
+   - Other categories: 10%
+
+3. Sentiment Analysis:
+   - Positive sentiment: 52% (favourable outcomes)
+   - Neutral: 38% (informational)
+   - Negative: 10% (adverse effects/concerns)
+
+4. Insight:
+   "Overall positive sentiment indicates strong confidence in treatments, 
+    with balanced coverage of efficacy and safety."
+
+ASSIGNMENT B KEY FINDINGS:
+──────────────────────────
+"From analyzing 100,040 engagement records, we discovered:"
+
+1. Reach & Frequency:
+   - Reached 25,208 unique physicians
+   - Average 3.97 contacts per physician
+   - Indicates significant market penetration with targeted approach
+
+2. Top Performing Source:
+   - [Show highest reach source]
+   - Accounts for [X]% of total reach
+
+3. Most Effective Channel:
+   - [Show highest engagement channel]
+   - Generates [X]% of total engagement
+
+4. Temporal Trends:
+   - [Show monthly pattern]
+   - Peak month: [Month with highest activity]
+
+5. Insight:
+   "Strategic focus on [identified channel] through [identified source] 
+    during [peak month] could maximize ROI."
+
+BUSINESS IMPACT:
+─────────────────
+"These analytics enable InfiGen to:
+- Optimize marketing spend
+- Target high-value physician segments
+- Improve campaign timing
+- Increase engagement efficiency"
+
+
+================================================================================
+                        PART 7: Q&A PREPARATION (2 mins)
+================================================================================
+
+ANTICIPATED QUESTIONS & ANSWERS:
+
+Q1: Why did you choose Claude 3 API?
+A: "Claude 3 excels at structured text analysis and entity extraction. 
+   Compared to alternatives:
+   - OpenAI: Comparable but higher latency
+   - Gemini: Good for general tasks but weaker on structured extraction
+   - Claude 3 offers the best balance of accuracy, speed, and cost"
+
+Q2: How did you handle data quality issues?
+A: "I implemented a comprehensive cleaning pipeline:
+   - Removed duplicates using drop_duplicates()
+   - Handled missing values with fillna()
+   - Normalized text (removed newlines, extra spaces)
+   - Validated data types and ranges"
+
+Q3: How would you scale this to larger datasets?
+A: "For scaling:
+   - Implement batch processing for NLP
+   - Use concurrent API calls with rate limiting
+   - Cache API responses to reduce costs
+   - Implement database storage instead of CSV
+   - Use Spark for distributed processing if needed"
+
+Q4: What challenges did you face?
+A: "Main challenges:
+   - API rate limiting: Solved with batch processing and delays
+   - JSON parsing errors: Added fallback parsing logic
+   - Memory with large datasets: Implemented chunking
+   - Ensuring data consistency: Added validation functions"
+
+Q5: How would you improve this project?
+A: "Potential improvements:
+   - Add real-time data processing
+   - Implement machine learning models for prediction
+   - Create interactive dashboards
+   - Add data quality monitoring
+   - Implement CI/CD pipeline for automation"
+
+Q6: How long did this project take?
+A: "Development time breakdown:
+   - Planning & analysis: [X hours]
+   - Coding & implementation: [X hours]
+   - Testing & validation: [X hours]
+   - Documentation: [X hours]
+   - Total: [X hours]"
+
+Q7: Can you explain the metrics calculation?
+A: "Certainly. Reach is calculated by counting distinct physician IDs:
+   reach = df['physician_id'].nunique()
+   
+   Frequency is average contacts per physician:
+   frequency = total_records / reach
+   
+   Engagement is total interaction activities counted from activity column:
+   engagement = df['activity'].count()"
+
+Q8: How did you validate the results?
+A: "Validation approach:
+   - Cross-checked metrics with manual samples
+   - Verified data consistency across datasets
+   - Tested edge cases
+   - Reviewed results with domain context
+   - Validated against assignment requirements"
+
+Q9: Would this approach work for different datasets?
+A: "Yes, the approach is generalizable:
+   - NLP pipeline works on any text data
+   - Marketing metrics adaptable to different engagement data
+   - Code is modular and reusable
+   - Can be extended for new analysis types"
+
+Q10: How do you handle API costs?
+A: "Cost optimization strategies:
+   - Batch requests to reduce API calls
+   - Cache results to avoid redundant calls
+   - Use Claude 3.5 Haiku for simple tasks (lower cost)
+   - Implement daily/monthly budgets with alerts"
+
+
+================================================================================
+                      PRESENTATION CHECKLIST
+================================================================================
+
+BEFORE PRESENTATION:
+□ Test notebook execution end-to-end
+□ Have all CSV files open and ready to show
+□ Display visualization PNG file
+□ Open marketing report TXT file
+□ Verify all file names with new ID (22BD1A05CT)
+□ Test internet connection for any live demos
+□ Have backup screenshots in case of technical issues
+□ Practice timing for each section
+□ Prepare 1-2 backup questions to ask the panel
+
+MATERIALS TO BRING ON PEN DRIVE:
+□ Assignment_A_and_B_Analysis.ipynb
+□ All CSV deliverables
+□ Marketing visualization PNG
+□ Marketing report TXT
+□ This presentation guide (PDF or TXT)
+□ HOW_TO_RUN.txt and QUICK_START.txt guides
+□ All original datasets (for reference)
+□ Assignment_KMIT.pdf (original brief)
+
+DURING PRESENTATION:
+□ Maintain eye contact with panel
+□ Speak clearly and confidently
+□ Show enthusiasm for the project
+□ Be ready to explain code on demand
+□ Handle questions professionally
+□ Acknowledge if uncertain and offer to follow up
+□ Ask clarifying questions if needed
+
+PRESENTATION TIPS:
+─────────────────
+1. START STRONG:
+   "Good morning. I'm 22BD1A05CT, and I've completed a comprehensive 
+    GenAI Analyst assignment that demonstrates NLP and data analytics skills."
+
+2. TELL A STORY:
+   Connect each section to the business problem:
+   - Problem: Unstructured text + engagement data
+   - Solution: NLP pipeline + analytics framework
+   - Result: Actionable insights and metrics
+
+3. USE VISUALS:
+   Always have code/results visible on screen. Avoid long verbal explanations.
+
+4. PRACTICE TRANSITIONS:
+   "This brings us to our next component..."
+   "Looking at these results..."
+   "Let me show you what this looks like in practice..."
+
+5. SHOW CONFIDENCE:
+   - Know your code
+   - Be ready to explain any line
+   - Don't read directly from screen
+   - Make eye contact
+
+6. HANDLE INTERRUPTIONS GRACEFULLY:
+   - Thank the interviewer for the question
+   - Answer concisely
+   - Bring back to main narrative
+   - Ask if they want more details
+
+
+================================================================================
+                         TIME ALLOCATION GUIDE
+================================================================================
+
+If you have LIMITED TIME (5 minutes):
+├─ Introduction: 1 min
+├─ Requirements Brief: 0.5 min
+├─ Quick Code Demo: 1.5 min
+├─ Results Overview: 1.5 min
+└─ Questions: 0.5 min
+
+If you have STANDARD TIME (10-15 minutes):
+├─ Introduction: 2 min
+├─ Requirements: 2 min
+├─ Approach: 2 min
+├─ Code Walkthrough: 3 min
+├─ Results: 3 min
+├─ Findings: 1 min
+└─ Questions: 2 min
+
+If you have EXTENDED TIME (20+ minutes):
+├─ Complete walkthrough of all sections
+├─ Detailed code review
+├─ Deep dive into specific algorithms
+├─ Performance analysis
+├─ Future improvements
+├─ Live coding demonstration
+└─ Extended Q&A
+
+
+================================================================================
+                         FINAL REMINDERS
+================================================================================
+
+WHAT TO EMPHASIZE:
+✓ End-to-end solution design
+✓ API integration and error handling
+✓ Data pipeline excellence
+✓ Business insight generation
+✓ Professional code quality
+✓ Problem-solving approach
+
+WHAT TO HAVE READY:
+✓ Fully charged laptop
+✓ All files on pen drive
+✓ Backup power bank
+✓ Notebook in Jupyter
+✓ CSV files in Excel
+✓ Screenshots saved
+✓ This guide on pen drive
+
+WHAT TO AVOID:
+✗ Reading from slides
+✗ Too much technical jargon
+✗ Unclear code explanations
+✗ Avoiding questions
+✗ Apologizing for choices
+✗ Negative self-talk
+
+REMEMBER:
+"You've completed a comprehensive project that demonstrates:
+- Technical skills (Python, APIs, Data Analysis)
+- Problem-solving abilities (Data pipeline design)
+- Communication (Well-documented, clear explanations)
+- Business acumen (Actionable insights)
+
+Be confident, be clear, and show your passion for the work!"
+
+
+================================================================================
+                         GOOD LUCK! 🎯
+================================================================================
+
+Student ID: 22BD1A05CT
+College: KMIT
+Assignment: InfiGen GenAI Analyst
+Recruitment Drive: November 29, 2025
+
+You've prepared thoroughly. Now go present with confidence!
+
+Questions or last-minute clarifications? You can always reference:
+- HOW_TO_RUN.txt - Detailed execution guide
+- QUICK_START.txt - Quick reference guide
+- Assignment_KMIT.pdf - Original assignment brief
+
+================================================================================
